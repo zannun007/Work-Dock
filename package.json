@@ -14,7 +14,11 @@
     "preview": "vite preview",
     "desktop": "npm run build && electron .",
     "desktop:installer": "npm run build && electron-builder --win nsis --x64",
-    "desktop:unpacked": "npm run build && electron-builder --win dir --x64"
+    "desktop:unpacked": "npm run build && electron-builder --win dir --x64",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:assets": "node scripts/make-android-assets.mjs && npx @capacitor/assets generate --android --iconBackgroundColor #3e63dd --iconBackgroundColorDark #3e63dd --splashBackgroundColor #f6f7f9 --splashBackgroundColorDark #101216",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleRelease",
+    "android:open": "npx cap open android"
   },
   "build": {
     "appId": "com.workdock.app",
@@ -56,6 +60,13 @@
     }
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@fontsource-variable/inter": "^5.2.5",
     "@radix-ui/react-dialog": "^1.1.6",
     "@radix-ui/react-dropdown-menu": "^2.1.6",
@@ -67,6 +78,8 @@
     "tailwind-merge": "^3.2.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
     "@tailwindcss/vite": "^4.1.4",
     "@types/node": "^22.14.0",
     "@types/react": "^19.1.0",

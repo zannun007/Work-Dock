@@ -59,6 +59,12 @@
     height: 100%;
   }
 
+  /* Android: no grey flash on tap, and no bounce behind the app. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
   body {
     margin: 0;
     background-color: var(--app);

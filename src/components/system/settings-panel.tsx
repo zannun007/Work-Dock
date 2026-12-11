@@ -5,6 +5,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { useToast } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
+import { isAndroid } from '@/lib/platform'
 import { plural } from '@/lib/plural'
 import { parseBackup, type BackupFile } from '@/storage/backup'
 import { useAppStore, type RestoreMode } from '@/state/app-store'
@@ -153,9 +154,25 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
                 </div>
                 <Button
                   size="sm"
+                  disabled={busy}
                   onClick={() => {
-                    const name = exportBackup()
-                    toast(`Backup saved as ${name}`, 'success')
+                    void (async () => {
+                      try {
+                        setBusy(true)
+                        setError(null)
+                        const name = await exportBackup()
+                        toast(
+                          isAndroid
+                            ? 'Backup ready. Choose where to keep the file.'
+                            : `Backup saved as ${name}`,
+                          'success',
+                        )
+                      } catch {
+                        setError('The backup could not be saved. Try again.')
+                      } finally {
+                        setBusy(false)
+                      }
+                    })()
                   }}
                 >
                   Export

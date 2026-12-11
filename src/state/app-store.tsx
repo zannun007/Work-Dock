@@ -1,6 +1,7 @@
 import { liveQuery } from 'dexie'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useToast } from '@/components/ui/toast'
+import { saveTextFile } from '@/lib/save-file'
 import { applyTheme, systemTheme } from '@/lib/theme'
 import {
   createId,
@@ -73,7 +74,7 @@ type AppStoreValue = {
   setSidebarVisible: (visible: boolean) => Promise<void>
   setTaskSort: (sort: TaskSort) => Promise<void>
   setTaskFilter: (filter: TaskFilter) => Promise<void>
-  exportBackup: () => string
+  exportBackup: () => Promise<string>
   restoreBackup: (backup: BackupFile, mode: RestoreMode) => Promise<number>
 }
 
@@ -675,7 +676,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     [fail, savePreferences, snapshot.preferences],
   )
 
-  const exportBackup = useCallback(() => {
+  const exportBackup = useCallback(async () => {
     const exportedAt = Date.now()
     const preferences: Preferences = { ...snapshot.preferences, lastBackupAt: exportedAt }
     const backup = createBackup({
@@ -684,16 +685,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       subtasks: snapshot.subtasks,
       preferences,
     })
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
     const name = backupFileName()
-    link.href = url
-    link.download = name
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    // The website and the Windows app download the file. Android opens the
+    // system save sheet, because a WebView has no download folder.
+    await saveTextFile(name, JSON.stringify(backup, null, 2))
     setSnapshot((current) => ({ ...current, preferences }))
     void writePreferences(preferences).catch((error: unknown) => {
       console.error('Could not save the backup time', error)

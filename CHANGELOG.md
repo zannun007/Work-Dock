@@ -5,6 +5,18 @@ Format: Keep a Changelog. Versioning: `0.<phase>.<patch>` until the first public
 
 ## [1.4.0] – 2026-12-11
 
+### Android
+
+- An Android app of the same build, in `android/`, made with Capacitor. It opens the production
+  build on `https://localhost`, so IndexedDB keeps one stable origin and the data survives a restart
+  and an update. See `ANDROID.md`. The website and the Windows app are unchanged.
+- The backup export uses the Android system save sheet, because a WebView has no download folder.
+- The hardware back button closes a dialog, the project drawer or the search first, then sends the
+  app to the background, so no work is lost.
+- Portrait screen, keyboard resize, custom launcher icon and splash screen.
+- `.github/workflows/android.yml` builds and signs `Workdock.apk` on GitHub Actions.
+
+
 Safety, planning and speed of use around the task list.
 
 ### Desktop

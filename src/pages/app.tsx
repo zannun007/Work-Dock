@@ -1,5 +1,7 @@
+import { App as CapacitorApp } from '@capacitor/app'
 import { FolderPlus, ListTodo, Plus } from 'lucide-react'
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { isAndroid } from '@/lib/platform'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -101,6 +103,8 @@ export function AppPage() {
   const [navOpen, setNavOpen] = useState(false)
   /** Desktop flyout, shown by hovering the left edge while the sidebar is hidden. */
   const [peek, setPeek] = useState(false)
+  /** Android hardware back: closes the top layer before it leaves the app. */
+  const closeTopLayer = useRef<() => boolean>(() => false)
 
   const navProjects: ProjectNavData[] = useMemo(
     () =>
@@ -156,6 +160,41 @@ export function AppPage() {
     const timer = window.setTimeout(() => setHighlightId(null), 2800)
     return () => window.clearTimeout(timer)
   }, [highlightId, projectTasks])
+
+  // The hardware back button closes a dialog, the project drawer or the search
+  // first. On the main screen it sends the app to the background, like a home
+  // button, so the state is never lost.
+  closeTopLayer.current = () => {
+    const layer = document.querySelector(
+      '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]',
+    )
+    if (layer) {
+      // Radix dialogs listen for Escape on the document, so this closes the top one.
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      return true
+    }
+    if (navOpen) {
+      setNavOpen(false)
+      return true
+    }
+    if (search.trim().length > 0) {
+      setSearch('')
+      return true
+    }
+    return false
+  }
+
+  useEffect(() => {
+    if (!isAndroid) return
+    let remove: (() => void) | undefined
+    void CapacitorApp.addListener('backButton', () => {
+      if (closeTopLayer.current()) return
+      void CapacitorApp.minimizeApp()
+    }).then((handle) => {
+      remove = () => void handle.remove()
+    })
+    return () => remove?.()
+  }, [])
 
   useEffect(() => {
     if (!peek) return
