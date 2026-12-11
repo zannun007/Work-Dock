@@ -17,6 +17,9 @@ const config: CapacitorConfig = {
     buildOptions: {
       releaseType: 'APK',
     },
+    // Android 15 and newer draw the app behind the status bar and the gesture
+    // bar. "auto" keeps the page inside the safe area on those versions.
+    adjustMarginsForEdgeToEdge: 'auto',
   },
   plugins: {
     SplashScreen: {
@@ -27,12 +30,6 @@ const config: CapacitorConfig = {
       showSpinner: false,
       splashFullScreen: false,
       splashImmersive: false,
-    },
-    StatusBar: {
-      // The WebView sits below the status bar, so the top bar is never covered.
-      overlaysWebView: false,
-      style: 'DEFAULT',
-      backgroundColor: '#f6f7f9',
     },
   },
 }
