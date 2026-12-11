@@ -3,9 +3,11 @@
 A calm, local-first project and task manager. It runs offline in the browser and as a Windows desktop app.
 No account, no server, no cloud, no sync. Your data stays on your computer.
 
-**[Download for Windows](https://github.com/zannun007/Work-Dock/releases/latest)** — Windows 10 or 11, 64-bit.
+**[Download for Windows](https://github.com/zannun007/Work-Dock/releases/tag/v1.4.0)** — `Workdock-Setup.exe`, Windows 10 or 11, 64-bit.
 
-**[Download for Android](https://github.com/zannun007/Work-Dock/releases/latest)** — `Workdock.apk`, Android 8.0 or newer on a 64-bit ARM phone.
+**[Download for Android](https://github.com/zannun007/Work-Dock/releases/tag/android-v1.4.0)** — `Workdock.apk`, Android 8.0 or newer on a 64-bit ARM phone.
+
+All releases: [github.com/zannun007/Work-Dock/releases](https://github.com/zannun007/Work-Dock/releases)
 
 ## Features
 
