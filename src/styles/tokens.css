@@ -1,0 +1,104 @@
+/*
+ * Workdock design tokens.
+ * Every colour is a CSS variable so the light and dark themes stay in step.
+ * Text tokens are checked against their own background: --fg 15:1,
+ * --fg-muted 5.7:1, --fg-subtle 4.5:1 on the light app surface.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --app: #f6f7f9;
+  --surface: #ffffff;
+  --sunken: #eef0f3;
+
+  /* text */
+  --fg: #14161a;
+  --fg-muted: #5a6169;
+  --fg-subtle: #6b7280;
+
+  /* structure */
+  --line: #e3e6ea;
+  --line-strong: #cfd4da;
+
+  /* brand accent: focus, selection, primary action only */
+  --accent: #3e63dd;
+  --accent-hover: #3556c9;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef1fc;
+  --focus: #3e63dd;
+
+  /* destructive */
+  --danger: #c4271c;
+  --danger-soft: #fdf0ef;
+
+  /* priority: high red, normal yellow, low green */
+  --priority-high: #d93025;
+  --priority-medium: #c48a00;
+  --priority-low: #1e9e55;
+  --priority-high-soft: #fdecea;
+  --priority-medium-soft: #fdf6e3;
+  --priority-low-soft: #eaf7ef;
+
+  /* task status: card tint plus indicator */
+  --status-todo-bg: #f4f5f7;
+  --status-todo-line: #e3e6ea;
+  --status-todo-indicator: #77808d;
+  --status-progress-bg: #fff7ed;
+  --status-progress-line: #f5c08a;
+  --status-progress-indicator: #b75a00;
+  --status-done-bg: #f0faf3;
+  --status-done-line: #a8d9b8;
+  --status-done-indicator: #1e9e55;
+
+  /* elevation */
+  --shadow-menu: 0 1px 2px rgb(16 18 22 / 0.06), 0 12px 28px -14px rgb(16 18 22 / 0.28);
+  --shadow-bar: 0 1px 0 rgb(20 22 26 / 0.04);
+  --shadow-dialog: 0 24px 48px -24px rgb(16 18 22 / 0.4);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --app: #101216;
+  --surface: #171a1f;
+  --sunken: #1e2228;
+
+  --fg: #e7e9ec;
+  --fg-muted: #a2a9b4;
+  --fg-subtle: #8b93a1;
+
+  --line: #262b33;
+  --line-strong: #343b45;
+
+  --accent: #7a96f5;
+  --accent-hover: #93aaf7;
+  --accent-fg: #0d1220;
+  --accent-soft: #1b2233;
+  --focus: #7a96f5;
+
+  --danger: #f2776a;
+  --danger-soft: #2a1614;
+
+  --priority-high: #f2776a;
+  --priority-medium: #f0c14a;
+  --priority-low: #4fc27d;
+  --priority-high-soft: #2a1614;
+  --priority-medium-soft: #2a2312;
+  --priority-low-soft: #14251a;
+
+  --status-todo-bg: #1b1e23;
+  --status-todo-line: #2b3038;
+  --status-todo-indicator: #7b8492;
+  --status-progress-bg: #2a2117;
+  --status-progress-line: #7a4a12;
+  --status-progress-indicator: #f0a94a;
+  --status-done-bg: #14251a;
+  --status-done-line: #2c5738;
+  --status-done-indicator: #4fc27d;
+
+  --shadow-menu: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-bar: 0 1px 0 rgb(0 0 0 / 0.5);
+  --shadow-dialog: 0 28px 56px -24px rgb(0 0 0 / 0.75);
+}

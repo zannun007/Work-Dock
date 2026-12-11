@@ -1,0 +1,81 @@
+{
+  "name": "workdock",
+  "productName": "Workdock",
+  "description": "A local, offline-first project and task manager for Windows.",
+  "author": "Workdock",
+  "private": true,
+  "version": "1.4.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview",
+    "desktop": "npm run build && electron .",
+    "desktop:installer": "npm run build && electron-builder --win nsis --x64",
+    "desktop:unpacked": "npm run build && electron-builder --win dir --x64"
+  },
+  "build": {
+    "appId": "com.workdock.app",
+    "productName": "Workdock",
+    "copyright": "Workdock",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Workdock",
+      "artifactName": "Workdock-Setup.exe",
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Workdock"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "clsx": "^2.1.1",
+    "dexie": "^4.4.7",
+    "lucide-react": "^0.487.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.6"
+  }
+}
