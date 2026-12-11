@@ -36,7 +36,7 @@ The Windows app is not code-signed, so Windows shows a SmartScreen warning on fi
 
 ## Run from source
 
-Needs Node.js 20 or newer.
+Needs Node.js 20 or newer. The Android scripts need Node.js 24 or newer.
 
 ```bash
 npm install

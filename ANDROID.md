@@ -45,8 +45,9 @@ The three copies do not share a database. Use the JSON backup:
 
 ## Build the APK
 
-Android builds need the Android SDK, which this repo builds on GitHub Actions.
-The build on a Windows machine needs Android Studio or the command line tools.
+Android builds need Node.js 24 or newer and the Android SDK. The build on a
+Windows machine needs Android Studio or the command line tools. This repo
+builds on GitHub Actions, where all of it is installed by the workflow.
 
 ```bash
 npm install
