@@ -1,4 +1,4 @@
-import { Database, FileUp, Info, Monitor, Moon, Sun } from 'lucide-react'
+import { Check, Database, FileUp, Info, Monitor } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -7,19 +7,14 @@ import { useToast } from '@/components/ui/toast'
 import { cn } from '@/lib/cn'
 import { isAndroid } from '@/lib/platform'
 import { plural } from '@/lib/plural'
+import { THEME_LABELS, THEMES } from '@/lib/theme'
 import { parseBackup, type BackupFile } from '@/storage/backup'
 import { useAppStore, type RestoreMode } from '@/state/app-store'
-import type { Theme } from '@/types/models'
 
 type SettingsPanelProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
-
-const THEME_OPTIONS: { value: Theme; label: string; icon: typeof Sun }[] = [
-  { value: 'light', label: 'Light', icon: Sun },
-  { value: 'dark', label: 'Dark', icon: Moon },
-]
 
 type PendingBackup = { backup: BackupFile; fileName: string }
 
@@ -98,26 +93,52 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
         <div className="space-y-5">
           <section className="space-y-2">
             <h3 className="text-[11px] font-semibold uppercase tracking-wide text-fg-subtle">Appearance</h3>
-            <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-2">
-              {THEME_OPTIONS.map((option) => {
-                const Icon = option.icon
-                const selected = theme === option.value
+            <p className="text-[12px] text-fg-muted">Pick a theme. It applies at once and is saved on this device.</p>
+            <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {THEMES.map((value) => {
+                const selected = theme === value
                 return (
                   <button
-                    key={option.value}
+                    key={value}
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    onClick={() => void setTheme(option.value)}
+                    onClick={() => void setTheme(value)}
                     className={cn(
-                      'flex items-center gap-2.5 rounded-control border px-3 py-2.5 text-left text-[13px] transition-colors duration-150',
+                      'rounded-control border p-1.5 text-left transition-colors duration-150',
                       selected
-                        ? 'border-accent bg-accent-soft text-fg'
-                        : 'border-line bg-surface text-fg-muted hover:border-line-strong hover:text-fg',
+                        ? 'border-accent bg-accent-soft'
+                        : 'border-line bg-surface hover:border-line-strong hover:bg-sunken/50',
                     )}
                   >
-                    <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
-                    <span className="font-medium">{option.label}</span>
+                    {/* The palette comes from the theme itself, so the preview always matches. */}
+                    <span
+                      data-theme={value}
+                      aria-hidden="true"
+                      className="flex h-9 items-center gap-1 rounded-[4px] border border-[var(--color-base-300)] bg-[var(--color-base-200)] px-1.5"
+                    >
+                      <span className="size-3 rounded-full border border-black/10 bg-[var(--color-base-100)]" />
+                      <span className="size-3 rounded-full bg-[var(--color-primary)]" />
+                      <span className="h-1.5 min-w-0 flex-1 rounded-full bg-[var(--color-base-300)]" />
+                    </span>
+                    <span className="mt-1.5 flex items-center justify-between gap-1 px-0.5">
+                      <span
+                        className={cn(
+                          'text-[12px] font-medium',
+                          selected ? 'text-fg' : 'text-fg-muted',
+                        )}
+                      >
+                        {THEME_LABELS[value]}
+                      </span>
+                      <Check
+                        className={cn(
+                          'size-3.5 shrink-0 text-accent transition-opacity duration-150',
+                          selected ? 'opacity-100' : 'opacity-0',
+                        )}
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                    </span>
                   </button>
                 )
               })}

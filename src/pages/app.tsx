@@ -2,6 +2,7 @@ import { App as CapacitorApp } from '@capacitor/app'
 import { FolderPlus, ListTodo, Plus } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { isAndroid } from '@/lib/platform'
+import { isDarkTheme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -346,7 +347,7 @@ export function AppPage() {
         searchValue={search}
         onSearchChange={setSearch}
         theme={theme}
-        onToggleTheme={() => void setTheme(theme === 'dark' ? 'light' : 'dark')}
+        onToggleTheme={() => void setTheme(isDarkTheme(theme) ? 'light' : 'dark')}
         onOpenSettings={() => setSettingsOpen(true)}
       />
 

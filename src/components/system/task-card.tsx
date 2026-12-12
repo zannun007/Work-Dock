@@ -32,6 +32,7 @@ import { useLongPress } from '@/lib/use-long-press'
 import {
   dueLabel,
   isOverdue,
+  nextStatus,
   PRIORITY_NAME,
   STATUS_LABEL,
   type TaskPriority,
@@ -91,7 +92,9 @@ function fromDateInput(value: string): number | null {
 /**
  * A task card. Status owns the tint, priority is a red, yellow or green dot,
  * and a right-click (or long press on touch) opens the task menu.
- * Clicking the row toggles Done; the small controls keep their own action.
+ * A click anywhere on the row moves the status on, in the same order as the
+ * status indicator and the subtask rows: Pending -> In Progress -> Done.
+ * The small controls keep their own action.
  */
 export function TaskCard({
   title,
@@ -144,16 +147,12 @@ export function TaskCard({
   const overdue = isOverdue(dueDate, status)
   const otherProjects = projects.filter((project) => project.id !== currentProjectId)
 
-  function toggleDone() {
-    onStatusChange(status === 'completed' ? 'not-started' : 'completed')
-  }
-
   function handleRowClick() {
     if (suppressClick.current) {
       suppressClick.current = false
       return
     }
-    toggleDone()
+    onStatusChange(nextStatus(status))
   }
 
   function submitSubtask() {

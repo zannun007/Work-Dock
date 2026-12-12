@@ -3,9 +3,9 @@
 A calm, local-first project and task manager. It runs offline in the browser and as a Windows desktop app.
 No account, no server, no cloud, no sync. Your data stays on your computer.
 
-**[Download for Windows](https://github.com/zannun007/Work-Dock/releases/tag/v1.4.0)** — `Workdock-Setup.exe`, Windows 10 or 11, 64-bit.
+**[Download for Windows](https://github.com/zannun007/Work-Dock/releases/tag/v1.5.0)** — `Workdock-Setup.exe`, Windows 10 or 11, 64-bit.
 
-**[Download for Android](https://github.com/zannun007/Work-Dock/releases/tag/android-v1.4.0)** — `Workdock.apk`, Android 8.0 or newer on a 64-bit ARM phone.
+**[Download for Android](https://github.com/zannun007/Work-Dock/releases/tag/android-v1.5.0)** — `Workdock.apk`, Android 8.0 or newer on a 64-bit ARM phone.
 
 All releases: [github.com/zannun007/Work-Dock/releases](https://github.com/zannun007/Work-Dock/releases)
 
@@ -20,7 +20,7 @@ All releases: [github.com/zannun007/Work-Dock/releases](https://github.com/zannu
 - **Undo** — a delete can be undone from the toast for a few seconds.
 - **Keyboard** — `N` adds a task, `Alt+Up` and `Alt+Down` change project, `Esc` closes. The full list is in Settings.
 - **Backup** — export and import a JSON file, by replace or by merge, with a reminder when the last backup is old.
-- **Theme** — light, dark, or follow Windows.
+- **Theme** — six themes: Light, Dark, Cupcake, Forest, Nord and Dim. Pick one in Settings.
 
 ## Your data
 

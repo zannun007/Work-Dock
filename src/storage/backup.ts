@@ -1,3 +1,4 @@
+import { normalizeTheme } from '@/lib/theme'
 import { createId, type Snapshot } from '@/storage/database'
 import type { Preferences, Project, Subtask, Task } from '@/types/models'
 import {
@@ -154,7 +155,9 @@ export function parseBackup(raw: string): ParseResult {
   }
 
   const rawPreferences = isRecord(data.preferences) ? data.preferences : null
-  const theme = rawPreferences?.theme === 'dark' ? 'dark' : 'light'
+  // Version 1 and 2 files hold "light" or "dark". Newer files may hold any
+  // theme name; an unknown name falls back to Light.
+  const theme = normalizeTheme(rawPreferences?.theme)
   const selected = text(rawPreferences?.selectedProjectId)
   const selectedProjectId = selected && projectIds.has(selected) ? selected : (projects[0]?.id ?? null)
 

@@ -3,6 +3,25 @@
 All notable changes to Workdock are recorded here.
 Format: Keep a Changelog. Versioning: `0.<phase>.<patch>` until the first public release.
 
+## [1.5.0] – 2026-12-12
+
+### Added
+
+- Six themes in Settings, under Appearance: Light, Dark, Cupcake, Forest, Nord and Dim. The
+  theme applies at once and is saved in the preferences row of the local database, so it survives
+  a restart and a backup. The saved theme is applied before the first paint, so the app never
+  shows the wrong colours for a moment. The default is still the old look: Light, or Dark when
+  the system asks for it.
+- The colours come from daisyUI themes. Workdock keeps its own components and its own colour
+  names, so a theme only changes colours: layout, spacing, type and borders stay the same.
+- A 200ms colour fade when the theme changes, turned off when the system asks for less motion.
+
+### Fixed
+
+- A click on a main task row now moves the status in the same order as the round indicator and
+  the subtask rows: Pending, then In Progress, then Done. Before, a click on the row jumped
+  straight to Done.
+
 ## [1.4.0] – 2026-12-11
 
 ### Android

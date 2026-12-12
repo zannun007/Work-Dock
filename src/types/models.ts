@@ -37,7 +37,7 @@ export type Subtask = {
   createdAt: number
 }
 
-export type Theme = 'light' | 'dark'
+export type Theme = 'light' | 'dark' | 'cupcake' | 'forest' | 'nord' | 'dim'
 
 export type Preferences = {
   theme: Theme

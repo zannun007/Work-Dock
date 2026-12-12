@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie'
-import { systemTheme } from '@/lib/theme'
+import { normalizeTheme, systemTheme } from '@/lib/theme'
 import type { Preferences, Project, Subtask, Task } from '@/types/models'
 import type { TaskFilter, TaskSort } from '@/types/task'
 
@@ -83,7 +83,8 @@ export async function readAll(): Promise<Snapshot> {
     subtasks: sortSubtasks(subtasks),
     preferences: settings
       ? {
-          theme: settings.theme,
+          // A theme name that this build does not know falls back to Light.
+          theme: normalizeTheme(settings.theme),
           selectedProjectId: settings.selectedProjectId,
           // Settings rows saved before the sidebar existed have no value.
           sidebarVisible: settings.sidebarVisible ?? true,

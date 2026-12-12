@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -16,6 +16,31 @@
     <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Workdock" />
+    <script>
+      // Put the saved theme on the page before the first paint, so the app never
+      // flashes the wrong colours. The Dexie preference is the real value; this
+      // localStorage copy is only a mirror and is corrected once the app loads.
+      ;(function () {
+        try {
+          var themes = ['light', 'dark', 'cupcake', 'forest', 'nord', 'dim']
+          var darkThemes = ['dark', 'forest', 'dim']
+          var saved = localStorage.getItem('workdock-theme')
+          var theme =
+            themes.indexOf(saved) >= 0
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          var dark = darkThemes.indexOf(theme) >= 0
+          var root = document.documentElement
+          root.setAttribute('data-theme', theme)
+          root.classList.toggle('dark', dark)
+          root.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (error) {
+          /* No storage: the app still starts with the light theme. */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

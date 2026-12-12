@@ -1,39 +1,41 @@
 /*
  * Workdock design tokens.
- * Every colour is a CSS variable so the light and dark themes stay in step.
- * Text tokens are checked against their own background: --fg 15:1,
- * --fg-muted 5.7:1, --fg-subtle 4.5:1 on the light app surface.
+ *
+ * Six themes share one set of names. The base, primary and error colours come
+ * from the daisyUI theme blocks in globals.css; the rest of the palette is
+ * listed here so each theme keeps its own borders, soft tints and status tints.
+ *
+ * Text tokens are checked against their own backgrounds. On the Light theme
+ * --fg is 16.9:1, --fg-muted 5.9:1 and --fg-subtle 4.5:1 on the app surface.
+ * The same checks pass on every theme (see DESIGN_SYSTEM.md).
  */
 
-:root {
-  color-scheme: light;
+/* Shared mapping: the theme variables below set the palette. */
+:root,
+[data-theme] {
+  --app: var(--color-base-200);
+  --surface: var(--color-base-100);
+  --sunken: var(--color-base-300);
+  --fg: var(--color-base-content);
+  --accent: var(--color-primary);
+  --accent-fg: var(--color-primary-content);
+  --danger: var(--color-error);
+}
 
-  /* surfaces */
-  --app: #f6f7f9;
-  --surface: #ffffff;
-  --sunken: #eef0f3;
-
-  /* text */
-  --fg: #14161a;
+/* Light: the original Workdock appearance. */
+[data-theme='light'] {
   --fg-muted: #5a6169;
   --fg-subtle: #6b7280;
 
-  /* structure */
   --line: #e3e6ea;
   --line-strong: #cfd4da;
 
-  /* brand accent: focus, selection, primary action only */
-  --accent: #3e63dd;
   --accent-hover: #3556c9;
-  --accent-fg: #ffffff;
   --accent-soft: #eef1fc;
   --focus: #3e63dd;
 
-  /* destructive */
-  --danger: #c4271c;
   --danger-soft: #fdf0ef;
 
-  /* priority: high red, normal yellow, low green */
   --priority-high: #d93025;
   --priority-medium: #c48a00;
   --priority-low: #1e9e55;
@@ -41,7 +43,6 @@
   --priority-medium-soft: #fdf6e3;
   --priority-low-soft: #eaf7ef;
 
-  /* task status: card tint plus indicator */
   --status-todo-bg: #f4f5f7;
   --status-todo-line: #e3e6ea;
   --status-todo-indicator: #77808d;
@@ -52,33 +53,23 @@
   --status-done-line: #a8d9b8;
   --status-done-indicator: #1e9e55;
 
-  /* elevation */
   --shadow-menu: 0 1px 2px rgb(16 18 22 / 0.06), 0 12px 28px -14px rgb(16 18 22 / 0.28);
   --shadow-bar: 0 1px 0 rgb(20 22 26 / 0.04);
   --shadow-dialog: 0 24px 48px -24px rgb(16 18 22 / 0.4);
 }
 
-.dark {
-  color-scheme: dark;
-
-  --app: #101216;
-  --surface: #171a1f;
-  --sunken: #1e2228;
-
-  --fg: #e7e9ec;
+/* Dark: the original Workdock dark appearance. */
+[data-theme='dark'] {
   --fg-muted: #a2a9b4;
   --fg-subtle: #8b93a1;
 
   --line: #262b33;
   --line-strong: #343b45;
 
-  --accent: #7a96f5;
   --accent-hover: #93aaf7;
-  --accent-fg: #0d1220;
   --accent-soft: #1b2233;
   --focus: #7a96f5;
 
-  --danger: #f2776a;
   --danger-soft: #2a1614;
 
   --priority-high: #f2776a;
@@ -101,4 +92,148 @@
   --shadow-menu: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 32px -16px rgb(0 0 0 / 0.7);
   --shadow-bar: 0 1px 0 rgb(0 0 0 / 0.5);
   --shadow-dialog: 0 28px 56px -24px rgb(0 0 0 / 0.75);
+}
+
+/* Cupcake: warm cream with a deep teal accent. */
+[data-theme='cupcake'] {
+  --fg-muted: #5e4b66;
+  --fg-subtle: #6f5d77;
+
+  --line: #e2dad5;
+  --line-strong: #cfc3bc;
+
+  --accent-hover: #0e6862;
+  --accent-soft: #e6f4f1;
+  --focus: #127a73;
+
+  --danger-soft: #fbe7ec;
+
+  --priority-high: #c41c3f;
+  --priority-medium: #9a6a00;
+  --priority-low: #167a4d;
+  --priority-high-soft: #fbe7ec;
+  --priority-medium-soft: #f9f0dc;
+  --priority-low-soft: #e4f5eb;
+
+  --status-todo-bg: #f2ede9;
+  --status-todo-line: #e2dad5;
+  --status-todo-indicator: #7c6c84;
+  --status-progress-bg: #fcf3e2;
+  --status-progress-line: #ecd3a1;
+  --status-progress-indicator: #9a6a00;
+  --status-done-bg: #e6f5ea;
+  --status-done-line: #b2dbc0;
+  --status-done-indicator: #167a4d;
+
+  --shadow-menu: 0 1px 2px rgb(41 19 52 / 0.06), 0 12px 28px -14px rgb(41 19 52 / 0.24);
+  --shadow-bar: 0 1px 0 rgb(41 19 52 / 0.05);
+  --shadow-dialog: 0 24px 48px -24px rgb(41 19 52 / 0.35);
+}
+
+/* Forest: dark green with a fresh mint accent. */
+[data-theme='forest'] {
+  --fg-muted: #a5a3a3;
+  --fg-subtle: #939191;
+
+  --line: #332d2d;
+  --line-strong: #453d3d;
+
+  --accent-hover: #2ecb63;
+  --accent-soft: #12291b;
+  --focus: #5fe08c;
+
+  --danger-soft: #2c1417;
+
+  --priority-high: #ff5861;
+  --priority-medium: #ffbe00;
+  --priority-low: #1fb854;
+  --priority-high-soft: #2c1417;
+  --priority-medium-soft: #2b2309;
+  --priority-low-soft: #0f2618;
+
+  --status-todo-bg: #221d1d;
+  --status-todo-line: #3a3333;
+  --status-todo-indicator: #9a9595;
+  --status-progress-bg: #2b2113;
+  --status-progress-line: #6b4a10;
+  --status-progress-indicator: #ffbe00;
+  --status-done-bg: #10251a;
+  --status-done-line: #2c5c3c;
+  --status-done-indicator: #4ad07f;
+
+  --shadow-menu: 0 1px 2px rgb(0 0 0 / 0.45), 0 16px 32px -16px rgb(0 0 0 / 0.75);
+  --shadow-bar: 0 1px 0 rgb(0 0 0 / 0.55);
+  --shadow-dialog: 0 28px 56px -24px rgb(0 0 0 / 0.8);
+}
+
+/* Nord: cool blue-grey light theme. */
+[data-theme='nord'] {
+  --fg-muted: #4c566a;
+  --fg-subtle: #5b6678;
+
+  --line: #d2d8e3;
+  --line-strong: #bcc4d3;
+
+  --accent-hover: #7290b6;
+  --accent-soft: #e0e8f1;
+  --focus: #3f6390;
+
+  --danger-soft: #f4e6e8;
+
+  --priority-high: #a3444d;
+  --priority-medium: #8a6512;
+  --priority-low: #3f7d52;
+  --priority-high-soft: #f4e6e8;
+  --priority-medium-soft: #f7efdb;
+  --priority-low-soft: #e6f0e8;
+
+  --status-todo-bg: #e3e8f0;
+  --status-todo-line: #cdd5e1;
+  --status-todo-indicator: #6b7689;
+  --status-progress-bg: #f7efe1;
+  --status-progress-line: #e3c9a0;
+  --status-progress-indicator: #8a6512;
+  --status-done-bg: #e6f0e8;
+  --status-done-line: #b6cdbc;
+  --status-done-indicator: #3f7d52;
+
+  --shadow-menu: 0 1px 2px rgb(46 52 64 / 0.06), 0 12px 28px -14px rgb(46 52 64 / 0.26);
+  --shadow-bar: 0 1px 0 rgb(46 52 64 / 0.05);
+  --shadow-dialog: 0 24px 48px -24px rgb(46 52 64 / 0.38);
+}
+
+/* Dim: dark slate with a soft green accent. */
+[data-theme='dim'] {
+  --fg-muted: #93aab4;
+  --fg-subtle: #879ca6;
+
+  --line: #3a4150;
+  --line-strong: #4a5364;
+
+  --accent-hover: #b3f0a4;
+  --accent-soft: #1e3126;
+  --focus: #9fe88d;
+
+  --danger-soft: #3a2320;
+
+  --priority-high: #ffae9b;
+  --priority-medium: #efd057;
+  --priority-low: #62efbd;
+  --priority-high-soft: #3a2320;
+  --priority-medium-soft: #33301b;
+  --priority-low-soft: #17322a;
+
+  --status-todo-bg: #2f3641;
+  --status-todo-line: #3d4553;
+  --status-todo-indicator: #8b9aa5;
+  --status-progress-bg: #332c1d;
+  --status-progress-line: #5c4a1c;
+  --status-progress-indicator: #efd057;
+  --status-done-bg: #1b2f28;
+  --status-done-line: #2f5548;
+  --status-done-indicator: #62efbd;
+
+  --shadow-menu: 0 1px 2px rgb(0 0 0 / 0.35), 0 16px 32px -16px rgb(0 0 0 / 0.65);
+  --shadow-bar: 0 1px 0 rgb(0 0 0 / 0.4);
+  --shadow-dialog: 0 28px 56px -24px rgb(0 0 0 / 0.7);
 }

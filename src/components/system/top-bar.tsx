@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { IconButton } from '@/components/ui/icon-button'
 import { SearchField } from '@/components/ui/search-field'
+import { isDarkTheme } from '@/lib/theme'
+import type { Theme } from '@/types/models'
 
 type TopBarProps = {
   sidebarVisible: boolean
@@ -10,7 +12,7 @@ type TopBarProps = {
   onOpenNavigation: () => void
   searchValue: string
   onSearchChange: (value: string) => void
-  theme: 'light' | 'dark'
+  theme: Theme
   onToggleTheme: () => void
   onOpenSettings: () => void
 }
@@ -125,8 +127,8 @@ export function TopBar({
             )}
           </div>
 
-          <IconButton label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onToggleTheme}>
-            {theme === 'dark' ? <Sun className="size-4" strokeWidth={1.75} /> : <Moon className="size-4" strokeWidth={1.75} />}
+          <IconButton label={isDarkTheme(theme) ? 'Switch to light theme' : 'Switch to dark theme'} onClick={onToggleTheme}>
+            {isDarkTheme(theme) ? <Sun className="size-4" strokeWidth={1.75} /> : <Moon className="size-4" strokeWidth={1.75} />}
           </IconButton>
 
           <IconButton label="Settings" onClick={onOpenSettings}>
