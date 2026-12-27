@@ -215,6 +215,8 @@ export function AppPage() {
       if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return
       if (settingsOpen || prompt !== null || confirm !== null || navOpen) return
       if (event.metaKey || event.ctrlKey) return
+  // Dialogs owned by a task card are not part of the state checked above.
+      if (document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]')) return
 
       if (event.altKey && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
         if (projects.length < 2) return
